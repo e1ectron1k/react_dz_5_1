@@ -1,26 +1,31 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import WorldClockForm from './components/WorldClockForm';
+import WorldClockList from './components/WorldClockList';
+import { Clock } from './types';
 
-function App() {
+const App: React.FC = () => {
+  const [clocks, setClocks] = useState<Clock[]>([]);
+
+  const handleAddClock = (city: string, timezoneOffset: number) => {
+    const newClock: Clock = {
+      id: Date.now(),
+      city,
+      timezoneOffset,
+    };
+    setClocks((prev) => [...prev, newClock]);
+  };
+
+  const handleRemoveClock = (id: number) => {
+    setClocks((prev) => prev.filter((clock) => clock.id !== id));
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: '20px' }}>
+      <h1>Мировые часы</h1>
+      <WorldClockForm onAdd={handleAddClock} />
+      <WorldClockList clocks={clocks} onRemove={handleRemoveClock} />
     </div>
   );
-}
+};
 
 export default App;
